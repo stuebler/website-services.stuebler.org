@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kontaktformular | Stübler</title>
+
+    <!-- Deine vorhandene zentrale Gestaltung -->
+    <link rel="stylesheet" href="https://assets.stuebler.org/style.css">
+
+    <!-- Cloudflare Turnstile: Site-Key nach dem Anlegen einsetzen -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="page-sabine">
+    <header class="page-header">
+        <h1>Kontaktformular</h1>
+        <p>Sende uns eine Nachricht.</p>
+    </header>
+
+    <main class="big-content">
+        <section class="big-card">
+            <form id="field-form" novalidate>
+                <!-- Honeypot: bleibt für normale Besucher unsichtbar -->
+                <div class="field-honeypot" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label for="name">Vor- und Nachname *</label>
+                    <input class="field-input" id="name" name="name"
+                           type="text" autocomplete="name" maxlength="100"
+                           placeholder="Max Mustermann" required>
+                    <small class="field-error" id="name-error"></small>
+                </div>
+
+                <div class="field" id="contact-field">
+                    <label for="contact">Kontakt *</label>
+                    <input class="field-input" id="contact" name="contact"
+                           type="text" autocomplete="email" maxlength="254"
+                           placeholder="E-Mail" required>
+                    <small class="field-hint" id="field-hint"></small>
+                    <small class="field-error" id="contact-error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="title">Betreff *</label>
+                    <input class="field-input" id="title" name="title"
+                           type="text" maxlength="100"
+                           placeholder="Worum geht es?" required>
+                    <small class="field-error" id="title-error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="message">Nachricht *</label>
+                    <textarea class="field-textarea" id="message" name="message"
+                              minlength="50" maxlength="5000" rows="8"
+                              placeholder="Beschreibe dein Anliegen (mindestens 50 Zeichen) ..."
+                              required></textarea>
+                    <div class="message-meta">
+                        <small class="field-hint"></small>
+                        <small id="message-count">0 / 50</small>
+                    </div>
+                    <small class="field-error" id="message-error"></small>
+                </div>
+
+
+                <button class="long-button" id="submit-button" type="submit">
+                    Nachricht senden
+                </button>
+                <p class="field-status" id="form-status" role="status" aria-live="polite"></p>
+
+                <!-- Turnstile-Site-Key in script.js einsetzen -->
+                <div class="field-turnstile">
+                    <div class="cf-turnstile"
+                         data-sitekey="0x4AAAAAAG0xj2yfmpnPxbTU"
+                         data-theme="dark"></div>
+                </div>
+
+                
+                <p class="field-privacy">
+                    * Pflichtfelder. Deine Angaben werden ausschließlich zur Bearbeitung
+                    deiner Kontaktanfrage verwendet.
+                </p>
+            </form>
+        </section>
+    </main>
+
+<div id="global-footer"></div>
+<script src="https://assets.stuebler.org/footer.js"></script>
+</body>
+</html>

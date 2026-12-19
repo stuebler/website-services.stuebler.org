@@ -13,8 +13,9 @@ const SABINE_SOURCES = new Set([
 const ALLOWED_SOURCES = new Set([
     ...SABINE_SOURCES,
     "moritz",
-    "4c",
+    "network",
     "city",
+    "4c",
     "georg"
 ]);
 

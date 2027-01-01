@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/x-icon" href="https://assets.stuebler.org/favicon.ico">
+    <link rel="stylesheet" href="https://assets.stuebler.org/wall.css">
+
+    <title>Webseite blockiert</title>
+</head>
+
+<body>
+    <main class="container">
+        <div class="icon">🚫</div>
+
+        <h1>Webseite blockiert (403)</h1>
+
+        <p>
+            Die Webseite <span id="site"></span> ist aufgrund eines von dir gewünschten Filters blockiert.
+        </p>
+
+        <div class="notice">
+            Wenn du diesen Filter aufheben möchtest, melde dich
+            <a id="contact-link" href="#">hier</a>.
+        </div>
+    </main>
+
+    <script>
+        // URL-Parameter auslesen
+        const params = new URLSearchParams(window.location.search);
+        const site = params.get("cf_site_uri") || "unbekannt";
+
+        // Blockierte URL einsetzen
+        document.getElementById("site").textContent = site;
+
+        // Kontaktlink erstellen
+        const contactParams = new URLSearchParams({
+            from: "network",
+            title: "Anfrage auf Aufhebung eines URL-Blockers",
+            message: `Die URL, die ich gerne besuchen möchte lautet ${site}. Der Grund der Blockierung ist ein persönlicher Filter.`,
+            contact: "family@stuebler.org"
+        });
+
+        document.getElementById("contact-link").href =
+            "/kontakt?" + contactParams.toString();
+    </script>
+</body>
+</html>
